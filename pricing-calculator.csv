@@ -1,0 +1,25 @@
+Estimate summary
+Upfront cost,Monthly cost,Total 12 months cost,Currency
+0,28.050000000000004,336.60,USD
+,,* Includes upfront cost
+
+
+Detailed Estimate
+Group hierarchy,Region,Description,Service,Upfront,Monthly,First 12 months total,Currency,Status,Configuration summary
+"Seller Photo QC - 10,000 photos per month (Sydney)",Asia Pacific (Sydney),"Seller Photo QC - check_image: DetectText + DetectModerationLabels, 10,000 photos/month",Rekognition Image,0,24,288.00,USD,,"Number of images processed with content moderation API calls per month (10000 per month), Number of images processed with detect text API calls per month (10000 per month)"
+"Seller Photo QC - 10,000 photos per month (Sydney)",Asia Pacific (Sydney),"check_image worker: 10,000 runs, 3 s, 2048 MB",AWS Lambda,0,0,0.00,USD,,"Architecture (x86), Architecture (x86), Invoke Mode (Buffered), Amount of ephemeral storage allocated (512 MB), Number of requests (10000 per month)"
+"Seller Photo QC - 10,000 photos per month (Sydney)",Asia Pacific (Sydney),"API functions create_session + get_session: 30,000 requests, 250 ms, 256 MB",AWS Lambda,0,0,0.00,USD,,"Architecture (x86), Architecture (x86), Invoke Mode (Buffered), Amount of ephemeral storage allocated (512 MB), Number of requests (30000 per month)"
+"Seller Photo QC - 10,000 photos per month (Sydney)",Asia Pacific (Sydney),"HTTP API: POST, GET, PATCH, DELETE /sessions - 30,000 requests/month",Amazon API Gateway,0,0.0387,0.46,USD,,"HTTP API requests units (millions), Average size of each request (34 KB), REST API request units (millions), Cache memory size (GB) (None), WebSocket message units (thousands), Average message size (32 KB), Requests (0.03 per month)"
+"Seller Photo QC - 10,000 photos per month (Sydney)",Asia Pacific (Sydney),"Images bucket (uploads/ 1 day, fixed/ and thumbs/ 7 days) + web bucket",S3 Standard,0,0.17,2.04,USD,,"S3 Standard storage (1 GB per month), PUT, COPY, POST, LIST requests to S3 Standard (23000), GET, SELECT, and all other requests from S3 Standard (33000)"
+"Seller Photo QC - 10,000 photos per month (Sydney)",Asia Pacific (Sydney),"Images bucket (uploads/ 1 day, fixed/ and thumbs/ 7 days) + web bucket",Data Transfer,0,0,0.00,USD,,
+"Seller Photo QC - 10,000 photos per month (Sydney)",Asia Pacific (Sydney),"Table (on-demand, TTL): sessions, image results, Rekognition cache",DynamoDB on-demand capacity,0,0.36,4.32,USD,,"Table class (Standard), Average item size (all attributes) (3 KB), Data storage size (1 GB)"
+"Seller Photo QC - 10,000 photos per month (Sydney)",Asia Pacific (Sydney),"Image queue + dead-letter queue: S3 event, receive, delete per photo",Amazon Simple Queue Service (SQS),0,0.01,0.12,USD,,Standard queue requests (0.03 million per month)
+"Seller Photo QC - 10,000 photos per month (Sydney)",Asia Pacific (Sydney),"Web app (users in Vietnam): ~1 GB and ~45,000 requests/month, all inside the 1 TB / 10M request free tier, so billable usage entered as 0",Amazon CloudFront,0,0,0.00,USD,,
+"Seller Photo QC - 10,000 photos per month (Sydney)",Asia Pacific (Sydney),"User pool (Essentials tier, managed login): about 200 sellers sign in per month",Amazon Cognito,0,0,0.00,USD,,"Optimization Rate for Token Requests (0), Optimization Rate for App Clients (0), Multi-region replication add-on (Disabled), Multi-region replication add-on (Disabled), Number of monthly active users (MAU) (200), Number of token requests (0), Number of app clients (0)"
+"Seller Photo QC - 10,000 photos per month (Sydney)",Asia Pacific (Sydney),"10 custom metrics (namespace SellerPhotoQC), Lambda logs (7-day retention), 1 dashboard, 4 alarms",Amazon CloudWatch,0,3.467495,41.61,USD,,"Number of mobile OTEL events and spans or spans per visit (70), Mobile sampling rate (1), Number of Metrics (includes detailed and custom metrics) (10), Standard Logs: Data Ingested (0.1 GB), Number of Dashboards (1), Number of Standard Resolution Alarm Metrics (4)"
+"Seller Photo QC - 10,000 photos per month (Sydney)",Asia Pacific (Sydney),Topic spqc-alerts: alarm emails to the developer,Standard topics,0,0,0.00,USD,,"Requests (100 per month), EMAIL/EMAIL-JSON Notifications (100 per month)"
+
+
+
+Acknowledgement
+"* AWS Pricing Calculator provides only an estimate of your AWS fees and doesn't include any taxes that might apply. Your actual fees depend on a variety of factors, including your actual usage of AWS services."
