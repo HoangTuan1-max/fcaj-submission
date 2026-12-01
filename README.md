@@ -17,3 +17,7 @@ Group submission files for the FCAJ final workshop project **Seller Photo QC** (
 - AWS Pricing Calculator estimate: https://calculator.aws/#/estimate?id=e4e7b3e5de267c5990312b2901e8dc262bc5e02f
 
 Open `architecture.xml` in draw.io (https://app.diagrams.net/) to view or edit the diagram.
+
+## Author
+
+Hoàng Đức Tuấn ([HoangTuan1-max](https://github.com/HoangTuan1-max)), FCAJ 2026.
