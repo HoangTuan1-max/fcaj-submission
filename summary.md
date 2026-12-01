@@ -10,7 +10,7 @@ Seller Photo QC is a serverless web app on AWS that checks product photos agains
 
 Shopee has mandatory rules and quality guidelines for product images, but they are spread over several pages and use different numbers. For example, the mandatory listing rule asks for a real product photo where the product covers at least 40% of the image, while the cover-photo guide suggests at least 70%. Typical mistakes are blurry photos, a product that is too small, a cluttered background, a wrong aspect ratio, and above all phone numbers, links or Zalo names written on the image (these count as contact information and are forbidden). Photos taken with a phone can also carry GPS coordinates in their EXIF data, which can reveal the seller's home address.
 
-Small sellers have to check every photo by hand. Photo editors such as Photoroom or Canva only make photos look nicer and do not check the marketplace rules. Pasting photos one by one into a chatbot cannot check a batch, gives results that cannot be repeated, and does not show measurements.
+I built Seller Photo QC so a seller can check up to nine photos together, see which rule each photo triggered and spot duplicates across the batch.
 
 ## Proposed Solution
 
@@ -30,7 +30,7 @@ A web app where a seller signs in, uploads up to 9 photos of one product (JPEG o
 - Amazon CloudWatch (logs, custom metrics, 4 alarms, 1 dashboard) with Amazon SNS email alerts; AWS CloudTrail event history; AWS IAM (one least-privilege role per Lambda); AWS Budgets.
 - AWS SAM and AWS CloudFormation, run from AWS CloudShell, create and delete the whole stack.
 
-There is no VPC: every service is managed and spans several Availability Zones.
+I used managed services and did not need to create a VPC for the application.
 
 ## End-to-End Workflow
 
@@ -60,7 +60,7 @@ The numbers match the arrows in the architecture diagram (`architecture.xml`).
 - Performance efficiency: event-driven (S3, SQS, Lambda) with up to 2 workers in parallel; a SHA-256 cache avoids repeat Rekognition calls; images sent to Rekognition are at most 2048 px; CloudFront caches the web files.
 - Cost optimization: pay per use; originals are deleted after 1 day, fixed copies and thumbnails after 7 days, DynamoDB items by TTL; AWS Budgets alert.
 
-**Testing.** 179 automated tests run on the developer's machine before each package is built. The sharpness threshold was tuned with 9 real photos. The deployed web app was tested with two batches (12 photos): checking, fixing, renaming, deleting and history all worked. Account creation by a new user and access between two accounts were not tested.
+**Testing.** I ran the automated test suite against the 6l workshop source on Windows. All 181 tests passed. The sharpness threshold was tuned with 9 real photos. The deployed web app was tested with two batches (12 photos): checking, fixing, renaming, deleting and history all worked. Account creation by a new user and access between two accounts were not tested.
 
 **Known limits of version 1.** The system does not check the language of text in the photo, copyright or trademarks, whether the photo was taken by the seller, Shopee Mall watermark rules, or logos without text. "Pass" means the photo passes a checklist built from Shopee's documents, not that Shopee has approved it.
 
@@ -80,6 +80,6 @@ Estimated from AWS public prices for the Sydney Region (no AWS Pricing Calculato
 | Amazon CloudWatch (custom metrics, 4 alarms, 1 dashboard) | 0 to 1 USD |
 | **Total, demo month** | **about 1 to 3 USD** |
 
-**Real use:** 200 shops checking 50 photos each per month (10,000 photos) cost about 22 USD per month, about 0.002 USD per photo, mostly Rekognition.
+**Estimated monthly cost:** 200 shops checking 50 photos each per month (10,000 photos) cost about 22 USD per month, about 0.002 USD per photo, mostly Rekognition.
 
 The account has 200 USD of credit valid for 3 months. AWS Budgets is set to 10 USD per month with email alerts at 50%, 80% and 100%. The cache avoids repeated Rekognition calls; without it each re-run of the 210 evaluation photos would cost about 0.4 USD more.
